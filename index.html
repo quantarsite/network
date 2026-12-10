@@ -764,6 +764,29 @@
     </div>
 </section>
 
+<!-- ─── FOR DEVELOPERS ─── -->
+<section class="what-section">
+    <div class="container">
+        <div class="section-label">For Developers</div>
+        <div class="section-title">Try the quantum-safe testnet in five minutes. No sign-up.</div>
+        <p class="section-text">
+            Quantar's testnet is live, with dual post-quantum signatures enforced on every block. Come break it.
+        </p>
+        <p class="section-text">
+            1. Claim test tokens — grab 50 QTR from the faucet:
+            <a href="https://faucet.quantarnetwork.com">faucet.quantarnetwork.com</a><br>
+            2. Send your first post-quantum transaction —
+            <a href="https://quantarnetwork.com/testnet">open the testnet guide</a><br>
+            3. Read the design —
+            <a href="https://quantarnetwork.com/whitepaper">HYDRA-X whitepaper</a>
+        </p>
+        <p class="section-text">
+            Built in Rust. Found something rough? Tell me:
+            <a href="mailto:contact@quantarnetwork.com">contact@quantarnetwork.com</a>
+        </p>
+    </div>
+</section>
+
 <!-- ─── WHAT IS QUANTAR ─── -->
 <section class="what-section">
     <div class="container">
@@ -772,16 +795,19 @@
                 <div class="section-label">The Problem</div>
                 <div class="section-title">Every major blockchain runs on cryptography that quantum computers will break.</div>
                 <p class="section-text">
-                    Bitcoin, Ethereum, and every Layer-1 blockchain in production today rely on 
-                    ECDSA or EdDSA — classical elliptic-curve signatures that are vulnerable to 
-                    Shor's algorithm. When large-scale quantum computers arrive, these signatures 
-                    become forgeable. $2.5 trillion in digital assets are at risk.
+                    Bitcoin, Ethereum, and every Layer-1 in production rely on ECDSA or EdDSA:
+                    classical elliptic-curve signatures that Shor's algorithm breaks. The threat is
+                    already here, even before the hardware is. An adversary can harvest signed
+                    transactions now and decrypt them later, the moment a large-scale quantum
+                    computer exists. That moment is often called Q-day, and on Q-day roughly
+                    $2.5 trillion in digital assets become forgeable.
                 </p>
                 <p class="section-text">
-                    Retrofitting post-quantum cryptography onto existing chains means hard forks, 
-                    coexistence of classical and quantum-safe credentials, ambiguous verification 
-                    paths, and migration debt that accumulates across every account, wallet, and 
-                    smart contract.
+                    Making a chain quantum-resistant after the fact is the hard way. Retrofitting
+                    post-quantum cryptography onto an existing chain means hard forks, a messy
+                    coexistence of classical and quantum-safe credentials, ambiguous verification
+                    paths, and migration debt that piles up across every account, wallet, and
+                    contract. The old signatures, and everything they ever signed, stay exposed.
                 </p>
             </div>
             <div>
