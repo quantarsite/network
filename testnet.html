@@ -41,6 +41,11 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(3,3,15,0.85)
 .stat-card:hover{border-color:rgba(0,245,255,.3);background:rgba(0,245,255,.07)}
 .stat-value{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:700;color:var(--cyan);text-shadow:0 0 16px var(--glow);margin-bottom:6px;line-height:1}
 .stat-value.green{color:var(--green);text-shadow:0 0 16px rgba(0,255,136,.3)}
+.hero-badge.maint{background:rgba(240,192,96,.08);border-color:rgba(240,192,96,.3);color:var(--gold)}
+.hero-badge.maint .pulse{background:var(--gold);box-shadow:0 0 8px var(--gold);animation:none}
+.hero .maint-note{color:var(--gold);margin-top:-12px}
+.maint-note[hidden]{display:none}
+#netStatus{font-size:clamp(.85rem,1.5vw,1.4rem)}
 .stat-value.gold{color:var(--gold);text-shadow:0 0 16px rgba(240,192,96,.3)}
 .stat-value.purple{color:#c060ff;text-shadow:0 0 16px rgba(184,0,255,.25)}
 .stat-label{font-family:'Share Tech Mono',monospace;font-size:.67rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
@@ -145,9 +150,10 @@ footer a:hover{opacity:1}
 
 <div class="page">
   <div class="hero">
-    <div class="hero-badge"><div class="pulse"></div>Testnet v2 &mdash; Online</div>
+    <div class="hero-badge maint" id="heroBadge"><div class="pulse"></div><span>Testnet v2: <span id="heroStatus">Maintenance</span></span></div>
     <h1>Quantar Testnet</h1>
     <p>The first public blockchain enforcing dual post-quantum signatures at the consensus layer from genesis. No ECDSA. No migration path. Quantum-resistant by architecture.</p>
+    <p class="maint-note" id="maintNote">The testnet is down for maintenance. The faucet and the wallet will not work until it is back.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="https://faucet.quantarnetwork.com" target="_blank">Get Testnet QTR</a>
       <a class="btn-secondary" href="/whitepaper" target="_blank">Read Whitepaper</a>
@@ -157,7 +163,7 @@ footer a:hover{opacity:1}
   </div>
   <div class="section-label">Network Status</div>
   <div class="status-grid">
-    <div class="stat-card"><div class="stat-value green" id="netStatus">ONLINE</div><div class="stat-label">Network Status</div></div>
+    <div class="stat-card"><div class="stat-value gold" id="netStatus">MAINTENANCE</div><div class="stat-label">Network Status</div></div>
     <div class="stat-card"><div class="stat-value" id="totalClaims">&#8212;</div><div class="stat-label">Faucet Claims</div></div>
     <div class="stat-card"><div class="stat-value gold" id="blockHeight">&#8212;</div><div class="stat-label">Block Height<br>0.01 QTR fee, burned</div></div>
     <div class="stat-card"><div class="stat-value purple">HYDRA-X</div><div class="stat-label">Signature Scheme<br>ML-DSA-87 + SLH-DSA</div></div>
@@ -168,7 +174,7 @@ footer a:hover{opacity:1}
     <div class="proto-card"><span class="proto-icon">&#9883;</span><div class="proto-title">ML-DSA-87</div><div class="proto-desc">Module Learning With Errors based signature scheme. NIST FIPS 204 standard. Security relies on the hardness of lattice problems, resistant to quantum attacks.</div><span class="proto-tag">FIPS 204</span></div>
     <div class="proto-card"><span class="proto-icon">&#127795;</span><div class="proto-title">SLH-DSA</div><div class="proto-desc">Hash-based signature scheme (standardized SPHINCS+), parameter set SLH-DSA-SHA2-256s. NIST FIPS 205 standard. Security relies only on properties of the underlying hash functions.</div><span class="proto-tag">FIPS 205</span></div>
     <div class="proto-card"><span class="proto-icon">&#9654;</span><div class="proto-title">Genesis Enforcement</div><div class="proto-desc">HYDRA-X is enforced at the consensus layer from block zero. No ECDSA fallback in the codebase. Quantum resistance is a protocol invariant.</div><span class="proto-tag">No ECDSA</span></div>
-    <div class="proto-card"><span class="proto-icon">&#128202;</span><div class="proto-title">Performance</div><div class="proto-desc">Verifying both signatures takes about 0.92 ms per transaction on one CPU core (~1,080 per second per core). That is signature verification only, not network throughput. The testnet currently runs a single node that checks for transactions every 5 seconds and only produces a block when there are any.</div><span class="proto-tag">Open Source</span></div>
+    <div class="proto-card"><span class="proto-icon">&#128202;</span><div class="proto-title">Performance</div><div class="proto-desc">Verifying both signatures takes about 0.92 ms per transaction on one CPU core (~1,080 per second per core). That is signature verification only, not network throughput. The testnet only produces a block when there are transactions.</div><span class="proto-tag">Open Source</span></div>
     <div class="proto-card"><span class="proto-icon">&#128218;</span><div class="proto-title">Academic Validation</div><div class="proto-desc">HYDRA-X accepted at SPIQE 2026 / IEEE EuroS&amp;P, Lisbon, July 2026. AND-Composition paper under review at IACR ePrint (2026/108782).</div><span class="proto-tag">IEEE EuroS&amp;P 2026</span></div>
   </div>
   <div class="faucet-section">
@@ -200,9 +206,14 @@ footer a:hover{opacity:1}
   </footer>
 </div>
 <script>
-async function loadHeight(){try{const r=await fetch('https://testnet.quantarnetwork.com/rpc/status');const d=await r.json();document.getElementById('blockHeight').textContent=d.height.toLocaleString()}catch{}}loadHeight();setInterval(loadHeight,15000);
-async function loadStats(){try{const r=await fetch('https://faucet.quantarnetwork.com/api/status');const d=await r.json();if(d.online){document.getElementById('netStatus').textContent='ONLINE';document.getElementById('netStatus').className='stat-value green';document.getElementById('totalClaims').textContent=d.total_claims?.toLocaleString()??'0';document.getElementById('faucetClaims').textContent=d.total_claims?.toLocaleString()??'0'}}catch{document.getElementById('netStatus').textContent='CHECKING'}}
-loadStats();setInterval(loadStats,60000);
+// The page says Maintenance until the node itself answers, so it can never
+// claim to be online while the network is down. No edit needed when it returns.
+const $=id=>document.getElementById(id);
+async function getJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+function setOnline(on){$('heroBadge').classList.toggle('maint',!on);$('heroStatus').textContent=on?'Online':'Maintenance';$('netStatus').textContent=on?'ONLINE':'MAINTENANCE';$('netStatus').className='stat-value '+(on?'green':'gold');$('maintNote').hidden=on}
+async function loadNode(){try{const d=await getJSON('https://testnet.quantarnetwork.com/rpc/status');$('blockHeight').textContent=d.height.toLocaleString('en-US');setOnline(true)}catch{$('blockHeight').textContent='\u2014';setOnline(false)}}
+async function loadFaucet(){try{const d=await getJSON('https://faucet.quantarnetwork.com/api/status');const n=(d.total_claims??0).toLocaleString('en-US');$('totalClaims').textContent=n;$('faucetClaims').textContent=n}catch{}}
+loadNode();loadFaucet();setInterval(loadNode,15000);setInterval(loadFaucet,60000);
 </script>
 </body>
 </html>
