@@ -764,7 +764,7 @@ tbody tr:hover { background: rgba(0,212,255,0.03); }
     <p>The choice of ML-DSA-87 and SLH-DSA is deliberate. These represent structurally different hardness assumptions: lattice problems (Module-LWE / Module-SIS) for ML-DSA and hash function security for SLH-DSA. A breakthrough against lattice-based cryptography would not affect the hash-based component, and vice versa. The AND-composition guarantees that the composed scheme is at least as strong as the stronger of the two components.</p>
 
     <h3>Benchmark Results</h3>
-    <p>Reference implementation in Rust (<a href="https://github.com/quantarsite/quantar-testnet" style="color: var(--cyan); text-decoration: none;">quantar-testnet</a>). Commodity 4-core CPU (Sandy Bridge-era, no AVX2/AVX-512 vectorization) — a deliberately conservative reference target. Production hardware with modern vector extensions is expected to perform significantly better. Criterion-measured on the production hx-mempool codebase, including a real batched verification pipeline.</p>
+    <p>Reference implementation in Rust (source currently private). Commodity 4-core CPU (Sandy Bridge-era, no AVX2/AVX-512 vectorization) — a deliberately conservative reference target. Production hardware with modern vector extensions is expected to perform significantly better. Criterion-measured on the production hx-mempool codebase, including a real batched verification pipeline.</p>
 
     <div class="bench-grid">
       <div class="bench-card">
